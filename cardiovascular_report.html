@@ -2352,7 +2352,7 @@ vertical-align: -.125em;
 <section id="model-checks-and-exploratory-nonlinear-modelling" class="level3" data-number="3.4.4">
 <h3 data-number="3.4.4" class="anchored" data-anchor-id="model-checks-and-exploratory-nonlinear-modelling"><span class="header-section-number">3.4.4</span> Model Checks and Exploratory Nonlinear Modelling</h3>
 <p>Cook’s distance was used to identify potentially influential observations in the initial logistic regression model. A threshold of 4/n was used as a screening guide. Observations exceeding this threshold were flagged but not automatically excluded from the analysis.</p>
-<p>Natural cubic splines with three degrees of freedom were used to explore whether age, systolic blood pressure and cholesterol had nonlinear relationships with the log-odds of CAD. Model fit was compared using likelihood-ratio tests for nested models and the Akaike Information Criterion (AIC).</p>
+<p>A natural cubic spline with three degrees of freedom was used to investigate whether the relationship between age and the log-odds of CAD was nonlinear. The spline model was compared with the original linear-age logistic regression model using a likelihood-ratio test and the Akaike Information Criterion (AIC).</p>
 <p>These analyses were exploratory, and the results were interpreted cautiously because multiple model specifications were examined using the same dataset. The checks did not constitute a complete assessment of model validity.</p>
 </section>
 <section id="sensitivity-analysis" class="level3" data-number="3.4.5">

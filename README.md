@@ -1,6 +1,6 @@
 # Exploring Cardiovascular Disease Risk Factors Using R
 
-**An independent exploratory analysis of the UCI Cleveland Heart Disease dataset.**
+**A self-directed R programming and exploratory statistical analysis project using the UCI Cleveland Heart Disease dataset.**
 
 ## Project Overview
 
@@ -76,6 +76,16 @@ The original Cleveland dataset is included in `data/raw/`.
 The individual R scripts can be run from the project directory and load their required data preparation scripts automatically.
 
 The Quarto source file (`cardiovascular_report.qmd`) generates the statistical tables and figures presented in the research report.
+
+## Project Development and AI Assistance
+
+This project was undertaken as a self-directed learning exercise to develop my R programming and statistical analysis skills alongside my background in pharmacy.
+
+OpenAI's ChatGPT and Anthropic's Claude were used extensively throughout the project to support learning, suggest statistical approaches, generate and debug R code, and assist with drafting and revising the research report.
+
+I worked through the analysis in RStudio, tested the scripts, reviewed the statistical outputs and made revisions to the code and documentation.
+
+The project reflects my developing understanding of healthcare data science and was not intended to demonstrate advanced independent programming expertise.
 
 ## Limitations
 

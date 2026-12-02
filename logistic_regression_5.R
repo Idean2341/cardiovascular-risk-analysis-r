@@ -8,21 +8,6 @@ cad_model <- glm(
   family = binomial(link = "logit")
 )
 
-summary(cad_model)
-
-odds_ratios <- exp(
-  cbind(
-    OR = coef(cad_model),
-    confint.default(cad_model)
-  )
-)
-
-round(odds_ratios, 2)
-
-summary(cad_model)
-
-round(odds_ratios, 2)
-
 model_results <- data.frame(
   Variable = names(coef(cad_model)),
   
@@ -45,14 +30,8 @@ print(
   row.names = FALSE
 )
 
-max_chol <- max(heart_clean$chol, na.rm = TRUE)
-
-heart_clean |>
-  filter(chol == max_chol) |>
-  select(age, sex_group, chol, cad_group)
-
 heart_sensitivity <- heart_clean |>
-  filter(chol != max_chol)
+  slice(-which.max(chol))
 
 cad_model_sensitivity <- glm(
   cad_present ~ I(age / 10) +
@@ -75,28 +54,16 @@ print(comparison)
 
 cooks_d <- cooks.distance(cad_model)
 
-influence_data <- heart_clean |>
-  mutate(
-    patient_row = row_number(),
-    cooks_distance = cooks_d
-  )
-
-influence_data |>
-  arrange(desc(cooks_distance)) |>
-  select(
-    patient_row,
-    age,
-    sex_group,
-    trestbps,
-    chol,
-    cad_group,
-    cooks_distance
-  ) |>
-  slice_head(n = 5)
-
 threshold <- 4 / nobs(cad_model)
 
-sum(cooks_d > threshold)
+influence_summary <- data.frame(
+  Observations = nobs(cad_model),
+  Screening_Threshold = round(threshold, 4),
+  Flagged_Observations = sum(cooks_d > threshold),
+  Maximum_Cooks_Distance = round(max(cooks_d), 4)
+)
+
+print(influence_summary, row.names = FALSE)
 
 age_spline_model <- glm(
   cad_present ~
@@ -115,62 +82,6 @@ anova(
 )
 
 AIC(cad_model, age_spline_model)
-
-bp_spline_model <- glm(
-  cad_present ~
-    splines::ns(age, df = 3) +
-    sex_group +
-    splines::ns(trestbps, df = 3) +
-    I(chol / 10),
-  data = heart_clean,
-  family = binomial(link = "logit")
-)
-
-anova(
-  age_spline_model,
-  bp_spline_model,
-  test = "Chisq"
-)
-
-AIC(age_spline_model, bp_spline_model)
-
-chol_spline_model <- glm(
-  cad_present ~
-    splines::ns(age, df = 3) +
-    sex_group +
-    I(trestbps / 10) +
-    splines::ns(chol, df = 3),
-  data = heart_clean,
-  family = binomial(link = "logit")
-)
-
-anova(
-  age_spline_model,
-  chol_spline_model,
-  test = "Chisq"
-)
-
-AIC(age_spline_model, chol_spline_model)
-
-age_analysis <- heart_clean |>
-  mutate(
-    age_band = cut(
-      age,
-      breaks = seq(20, 90, by = 10),
-      right = FALSE
-    )
-  ) |>
-  group_by(age_band, sex_group) |>
-  summarise(
-    patients = n(),
-    cad_cases = sum(cad_present),
-    cad_percentage = round(
-      mean(cad_present) * 100, 1
-    ),
-    .groups = "drop"
-  )
-
-print(age_analysis, n = Inf)
 
 sum(duplicated(heart))
 
